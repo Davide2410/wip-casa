@@ -1,0 +1,11 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Ogni casa è un documento il cui ID è un codice casuale lungo (è nel link di invito).
+    // Chi ha il link può leggere e modificare; nessuno può elencare le case o cancellarle.
+    match /case/{casaId} {
+      allow get, create, update: if casaId.size() >= 16;
+      allow list, delete: if false;
+    }
+  }
+}
